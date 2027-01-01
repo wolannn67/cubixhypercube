@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Автоматизация гиперкуба — Гайд</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f1117;
+      color: #e6e6e6;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, #4ade80, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    h2 {
+      margin: 2rem 0 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid #2a2f3a;
+      color: #4ade80;
+    }
+    p { margin-bottom: 1rem; }
+    .subtitle { color: #9ca3af; margin-bottom: 2rem; }
+    .step {
+      background: #1a1d26;
+      border: 1px solid #2a2f3a;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .step h3 {
+      color: #38bdf8;
+      margin-bottom: 0.75rem;
+      font-size: 1.15rem;
+    }
+    .step img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin: 0.75rem 0;
+      border: 1px solid #2a2f3a;
+    }
+    code {
+      background: #232733;
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 0.9em;
+      color: #fbbf24;
+    }
+    pre {
+      background: #232733;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 0.75rem 0;
+    }
+    pre code { background: none; padding: 0; color: #e6e6e6; }
+    ul { margin: 0.5rem 0 1rem 1.5rem; }
+    li { margin-bottom: 0.4rem; }
+    .note {
+      background: #1e2a1e;
+      border-left: 4px solid #4ade80;
+      padding: 0.75rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+    }
+    .warn {
+      background: #2a1e1e;
+      border-left: 4px solid #f87171;
+      padding: 0.75rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚡ Автоматизация гиперкуба</h1>
+    <p class="subtitle">Пошаговый гайд для Minecraft сервера</p>
+
+    <!-- ЗАМЕНИ НА СВОИ СКРИНЫ И ТЕКСТ -->
+    <h2>Что понадобится</h2>
+    <ul>
+      <li>Гиперкуб (Hypercube) — основной блок</li>
+      <li>Кабели / трубы для передачи энергии</li>
+      <li>Контроллер / программатор</li>
+    </ul>
+
+    <h2>Шаг 1 — Установка гиперкуба</h2>
+    <div class="step">
+      <h3>1.1 Размещение блока</h3>
+      <p>Поставь гиперкуб в нужном месте. Убедись, что рядом есть свободное пространство для кабелей.</p>
+      <!-- <img src="images/step1.png" alt="Установка гиперкуба"> -->
+    </div>
+
+    <h2>Шаг 2 — Подключение</h2>
+    <div class="step">
+      <h3>2.1 Подключи кабели</h3>
+      <p>Соедини гиперкуб с источником энергии и потребителями.</p>
+      <!-- <img src="images/step2.png" alt="Подключение кабелей"> -->
+    </div>
+
+    <h2>Шаг 3 — Настройка автоматизации</h2>
+    <div class="step">
+      <h3>3.1 Настройка контроллера</h3>
+      <p>Открой интерфейс контроллера и задай параметры:</p>
+      <pre><code>// пример конфига
+mode = auto
+input = energy
+output = items</code></pre>
+      <!-- <img src="images/step3.png" alt="Настройка контроллера"> -->
+    </div>
+
+    <div class="note">
+      💡 <strong>Совет:</strong> используй <code>shift + клик</code> для быстрой настройки.
+    </div>
+
+    <h2>Готово!</h2>
+    <p>Теперь гиперкуб работает автоматически. Если что-то не работает — проверь подключение кабелей.</p>
+  </div>
+</body>
+</html>
