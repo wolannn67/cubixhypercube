@@ -6,6 +6,7 @@
   <title>Гайд: Автоматизация Cubix Hypercube</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Segoe UI', system-ui, sans-serif;
       background: radial-gradient(circle at 50% 0%, #2a1550 0%, #120a24 50%, #07050e 100%);
@@ -13,9 +14,55 @@
       min-height: 100vh;
       padding: 1.2rem 1rem 3rem;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Анимированный фон — плавающие свечения */
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+    }
+    body::before {
+      width: 480px; height: 480px;
+      background: #7c3aed;
+      top: -120px; left: -120px;
+      animation: float1 14s ease-in-out infinite alternate;
+    }
+    body::after {
+      width: 420px; height: 420px;
+      background: #a855f7;
+      bottom: -140px; right: -100px;
+      animation: float2 16s ease-in-out infinite alternate;
+    }
+    @keyframes float1 {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(140px, 90px) scale(1.15); }
+    }
+    @keyframes float2 {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-120px, -80px) scale(1.1); }
+    }
+
+    /* Прогресс-бар прокрутки */
+    #scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #9333ea, #d8b4fe, #e879f9);
+      box-shadow: 0 0 12px #c084fc;
+      z-index: 2000;
+      transition: width 0.1s linear;
     }
 
     .layout {
+      position: relative;
+      z-index: 1;
       max-width: 1280px;
       margin: 0 auto;
       display: grid;
@@ -35,6 +82,7 @@
       border-radius: 16px;
       padding: 0.7rem 1.2rem;
       backdrop-filter: blur(12px);
+      animation: fadeDown 0.7s ease both;
     }
     .brand {
       font-weight: 800; font-size: 0.9rem; letter-spacing: 0.06em;
@@ -45,6 +93,11 @@
       width: 24px; height: 24px; border-radius: 8px;
       display: inline-flex; align-items: center; justify-content: center;
       font-size: 0.8rem; color: #1a0b2e;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(192,132,252,0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(192,132,252,0); }
     }
     .top-tag {
       font-size: 0.75rem; color: #b3a6cc;
@@ -61,33 +114,63 @@
       padding: 1rem 0.8rem;
       backdrop-filter: blur(14px);
       position: sticky; top: 1rem;
+      animation: fadeRight 0.7s ease both;
+      animation-delay: 0.1s;
     }
     .sidebar-title {
       font-size: 0.72rem; text-transform: uppercase;
       letter-spacing: 0.1em; color: #9d8bbd;
       margin-bottom: 0.7rem; padding-left: 0.5rem;
     }
-    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; position: relative; }
     .nav-list a {
+      position: relative;
       display: flex; align-items: center; gap: 0.55rem;
       padding: 0.55rem 0.65rem; border-radius: 12px;
       text-decoration: none; color: #d3c5ee;
-      font-size: 0.84rem; font-weight: 600; transition: 0.2s;
+      font-size: 0.84rem; font-weight: 600;
+      transition: background 0.3s, color 0.3s, box-shadow 0.3s, transform 0.2s;
+      overflow: hidden;
+    }
+    .nav-list a::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 50%;
+      width: 3px; height: 0%;
+      background: linear-gradient(180deg, #c084fc, #9333ea);
+      border-radius: 2px;
+      transform: translateY(-50%);
+      transition: height 0.35s cubic-bezier(.4,0,.2,1);
     }
     .nav-list a:hover {
-      background: rgba(168, 85, 247, 0.25); color: #fff;
-      box-shadow: inset 0 0 0 1px rgba(192, 132, 252, 0.4);
+      background: rgba(168, 85, 247, 0.18);
+      color: #fff;
+      transform: translateX(3px);
     }
+    .nav-list a.active {
+      background: linear-gradient(90deg, rgba(147,51,234,0.45), rgba(168,85,247,0.1));
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(192, 132, 252, 0.5), 0 0 18px rgba(147,51,234,0.35);
+    }
+    .nav-list a.active::before { height: 70%; }
+
     .nav-num {
       width: 22px; height: 22px; border-radius: 7px;
       background: rgba(124, 58, 237, 0.4);
       display: inline-flex; align-items: center; justify-content: center;
       font-size: 0.75rem; font-weight: 800; color: #e9d5ff; flex-shrink: 0;
+      transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .nav-list a.active .nav-num {
+      background: linear-gradient(135deg, #9333ea, #d8b4fe);
+      color: #1a0b2e;
+      transform: scale(1.1);
+      box-shadow: 0 0 12px rgba(192,132,252,0.7);
     }
 
     /* Центр */
     .main-content { display: flex; flex-direction: column; gap: 1rem; }
-    .hero { text-align: center; padding: 0.6rem 0.5rem 0.3rem; }
+    .hero { text-align: center; padding: 0.6rem 0.5rem 0.3rem; animation: fadeUp 0.8s ease both; }
     .hero h1 {
       font-size: clamp(1.6rem, 4vw, 2.4rem);
       font-weight: 900; text-transform: uppercase;
@@ -102,6 +185,8 @@
       border: 1px solid rgba(192, 132, 252, 0.45);
       border-radius: 16px; padding: 1rem 1.15rem;
       box-shadow: 0 0 24px rgba(139, 92, 246, 0.25);
+      animation: fadeUp 0.8s ease both;
+      animation-delay: 0.15s;
     }
     .algo-box h2 {
       font-size: 0.85rem; text-transform: uppercase;
@@ -115,6 +200,12 @@
       background: rgba(124, 58, 237, 0.3);
       border: 1px solid rgba(192, 132, 252, 0.45);
       padding: 0.3rem 0.65rem; border-radius: 10px;
+      transition: transform 0.25s, background 0.25s, box-shadow 0.25s;
+    }
+    .algo-steps span.box:hover {
+      transform: translateY(-2px);
+      background: rgba(147, 51, 234, 0.5);
+      box-shadow: 0 6px 16px rgba(147,51,234,0.4);
     }
     .algo-steps span.arrow { color: #c084fc; font-weight: 900; }
     .algo-note {
@@ -130,6 +221,11 @@
       border: 1px solid rgba(168, 132, 255, 0.22);
       border-radius: 16px; padding: 1rem 1.15rem;
       backdrop-filter: blur(14px); scroll-margin-top: 1rem;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    }
+    .step-card:hover {
+      border-color: rgba(192, 132, 252, 0.55);
+      box-shadow: 0 8px 32px rgba(124, 58, 237, 0.25);
     }
     .step-head {
       display: flex; align-items: center; gap: 0.65rem;
@@ -156,6 +252,11 @@
       letter-spacing: 0.04em;
       box-shadow: 0 0 14px rgba(168, 85, 247, 0.5);
       margin-left: auto;
+      animation: badgePulse 3s ease-in-out infinite;
+    }
+    @keyframes badgePulse {
+      0%, 100% { box-shadow: 0 0 14px rgba(168, 85, 247, 0.5); }
+      50% { box-shadow: 0 0 24px rgba(192, 132, 252, 0.85); }
     }
 
     /* Сетка из 2 картинок 50/50 */
@@ -169,11 +270,19 @@
       border-radius: 12px; overflow: hidden;
       border: 1px solid rgba(180, 140, 255, 0.35);
       background: #0d071c; cursor: zoom-in;
+      transition: transform 0.35s cubic-bezier(.4,0,.2,1), box-shadow 0.35s, border-color 0.35s;
+    }
+    .shot:hover {
+      transform: translateY(-4px) scale(1.015);
+      border-color: #c084fc;
+      box-shadow: 0 14px 34px rgba(147, 51, 234, 0.45);
     }
     .shot img {
       display: block; width: 100%; height: 100%;
       object-fit: cover;
+      transition: transform 0.5s cubic-bezier(.4,0,.2,1);
     }
+    .shot:hover img { transform: scale(1.04); }
 
     .pill-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
     .pill {
@@ -181,19 +290,25 @@
       border-radius: 999px; background: rgba(124, 58, 237, 0.25);
       border: 1px solid rgba(192, 132, 252, 0.45);
       color: #e9d5ff; font-weight: 600;
+      transition: transform 0.25s, background 0.25s;
     }
+    .pill:hover { transform: translateY(-2px); background: rgba(147, 51, 234, 0.5); }
 
     /* Правая панель */
     .sidebar-right {
       display: flex; flex-direction: column; gap: 1rem;
       position: sticky; top: 1rem;
+      animation: fadeLeft 0.7s ease both;
+      animation-delay: 0.2s;
     }
     .side-card {
       background: rgba(22, 14, 42, 0.78);
       border: 1px solid rgba(168, 132, 255, 0.25);
       border-radius: 18px; padding: 1rem;
       backdrop-filter: blur(14px);
+      transition: transform 0.3s, border-color 0.3s;
     }
+    .side-card:hover { transform: translateY(-2px); border-color: rgba(192,132,252,0.5); }
     .side-card h3 {
       font-size: 0.8rem; text-transform: uppercase;
       letter-spacing: 0.08em; color: #d8b4fe; margin-bottom: 0.6rem;
@@ -214,15 +329,57 @@
     /* Модалка */
     .modal {
       position: fixed; inset: 0;
-      background: rgba(5, 3, 14, 0.92);
-      display: none; align-items: center; justify-content: center;
+      background: rgba(5, 3, 14, 0.0);
+      display: flex; align-items: center; justify-content: center;
       padding: 1rem; z-index: 999; cursor: zoom-out;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease, background 0.3s ease;
+      backdrop-filter: blur(0px);
     }
-    .modal.open { display: flex; }
+    .modal.open {
+      opacity: 1; pointer-events: auto;
+      background: rgba(5, 3, 14, 0.92);
+      backdrop-filter: blur(6px);
+    }
     .modal img {
       max-width: 96%; max-height: 92vh;
       border-radius: 14px; border: 2px solid #a855f7;
       box-shadow: 0 0 45px rgba(168, 85, 247, 0.5);
+      transform: scale(0.85);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(.4,0,.2,1), opacity 0.35s ease;
+    }
+    .modal.open img {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    /* Анимации появления карточек при прокрутке */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.4,0,.2,1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeRight {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeLeft {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
     }
 
     @media (max-width: 960px) {
@@ -233,6 +390,10 @@
   </style>
 </head>
 <body>
+
+  <!-- Прогресс-бар прокрутки -->
+  <div id="scroll-progress"></div>
+
   <div class="layout">
 
     <!-- Шапка -->
@@ -245,10 +406,10 @@
     <aside class="sidebar-left">
       <div class="sidebar-title">Разделы гайда</div>
       <ul class="nav-list">
-        <li><a href="#step1"><span class="nav-num">1</span> Внешний вид</a></li>
-        <li><a href="#step2"><span class="nav-num">2</span> Терминал шаблонов обработки</a></li>
-        <li><a href="#step3"><span class="nav-num">3</span> Выкладка в гиперкуб</a></li>
-        <li><a href="#step4"><span class="nav-num">4</span> Модуль автоматизации</a></li>
+        <li><a href="#step1" class="nav-link" data-target="step1"><span class="nav-num">1</span> Внешний вид</a></li>
+        <li><a href="#step2" class="nav-link" data-target="step2"><span class="nav-num">2</span> Терминал шаблонов обработки</a></li>
+        <li><a href="#step3" class="nav-link" data-target="step3"><span class="nav-num">3</span> Выкладка в гиперкуб</a></li>
+        <li><a href="#step4" class="nav-link" data-target="step4"><span class="nav-num">4</span> Модуль автоматизации</a></li>
       </ul>
     </aside>
 
@@ -275,8 +436,8 @@
         </div>
       </div>
 
-      <!-- Шаг 1: два вида гиперкубов рядом -->
-      <section class="step-card" id="step1">
+      <!-- Шаг 1 -->
+      <section class="step-card reveal" id="step1">
         <div class="step-head">
           <div class="step-num">1</div>
           <h2>Внешка</h2>
@@ -289,15 +450,15 @@
         </div>
       </section>
 
-      <!-- Шаг 2: терминал шаблонов -->
-      <section class="step-card" id="step2">
+      <!-- Шаг 2 -->
+      <section class="step-card reveal" id="step2">
         <div class="step-head"><div class="step-num">2</div><h2>Кодировка шаблона</h2></div>
         <p>Берём все ресурсы и в <span class="hl">жидкостном терминале шаблонов</span> выставляем ингредиенты вручную, сохраняя шаблон обработки.</p>
         <div class="shot" onclick="openModal(this)"><img src="images/3.jpg" alt="Терминал шаблонов"></div>
       </section>
 
-      <!-- Шаг 3: объединённый блок 4 + 6 (выкладка крафта) -->
-      <section class="step-card" id="step3">
+      <!-- Шаг 3 -->
+      <section class="step-card reveal" id="step3">
         <div class="step-head"><div class="step-num">3</div><h2>Выложить крафт в гиперкуб</h2></div>
         <p>Открываем интерфейс гиперкуба и нажимаем <span class="hl">стрелочку в рецепте</span>, чтобы выложить крафт. Это нужно, чтобы затем <span class="hl">записать шаблон в контроллере автоматизации</span>. На обоих скринах показан один и тот же процесс с разных сторон.</p>
         <div class="shot-pair">
@@ -306,8 +467,8 @@
         </div>
       </section>
 
-      <!-- Шаг 4: модуль автоматизации -->
-      <section class="step-card" id="step4">
+      <!-- Шаг 4 -->
+      <section class="step-card reveal" id="step4">
         <div class="step-head"><div class="step-num">4</div><h2>Запомнить шаблон в модуле</h2></div>
         <p>В контроллере автоматизации нажимаем <span class="hl">1 — «Запомнить»</span>, затем <span class="hl">2 — запуск</span>. Либо, если крафт не нужен — убираем все ресурсы с гиперкуба руками.</p>
         <div class="pill-row">
@@ -349,15 +510,78 @@
   </div>
 
   <script>
+    /* === Модалка === */
     function openModal(el) {
       const img = el.querySelector('img');
       document.getElementById('modal-img').src = img.src;
       document.getElementById('modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
     }
     function closeModal() {
       document.getElementById('modal').classList.remove('open');
+      document.body.style.overflow = '';
     }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    /* === Прогресс-бар прокрутки === */
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = percent + '%';
+    });
+
+    /* === Анимация появления карточек при прокрутке === */
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* === Активная вкладка в левой панели === */
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = Array.from(document.querySelectorAll('.step-card'));
+
+    function setActive(id) {
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.dataset.target === id);
+      });
+    }
+
+    // Подсветка при прокрутке
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setActive(entry.target.id);
+        }
+      });
+    }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+
+    sections.forEach(sec => sectionObserver.observe(sec));
+
+    // Мгновенная подсветка при клике + плавный скролл
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.dataset.target;
+        setActive(targetId);
+        const target = document.getElementById(targetId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // По умолчанию активна первая вкладка
+    setActive('step1');
   </script>
 </body>
 </html>
