@@ -8,155 +8,194 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', system-ui, sans-serif;
-      background: radial-gradient(circle at 50% 0%, #2a1550 0%, #120a24 45%, #07050e 100%);
+      background: radial-gradient(circle at 50% 0%, #2a1550 0%, #120a24 50%, #07050e 100%);
       color: #f3efff;
       min-height: 100vh;
-      padding: 1.2rem 1rem 7rem;
+      padding: 1.2rem 1rem 3rem;
       overflow-x: hidden;
     }
-    .container { max-width: 860px; margin: 0 auto; }
 
-    /* Верхняя панель */
+    /* Сетка: левое меню | контент | правая панель */
+    .layout {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 240px 1fr 240px;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    /* Верхняя шапка (компактная, без мусора) */
     .top-bar {
+      grid-column: 1 / -1;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 2rem;
-      gap: 1rem;
-      flex-wrap: wrap;
+      background: rgba(25, 15, 45, 0.65);
+      border: 1px solid rgba(180, 130, 255, 0.25);
+      border-radius: 16px;
+      padding: 0.7rem 1.2rem;
+      backdrop-filter: blur(12px);
+      margin-bottom: 0.4rem;
     }
-    .bonus-btn {
-      display: inline-flex;
+    .brand {
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      color: #e9d5ff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand span {
+      background: linear-gradient(135deg, #9333ea, #d8b4fe);
+      width: 24px; height: 24px;
+      border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; color: #1a0b2e;
+    }
+    .top-tag {
+      font-size: 0.75rem;
+      color: #b3a6cc;
+      background: rgba(124, 58, 237, 0.2);
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    /* Левая колонка-навигация (блок 1) */
+    .sidebar-left {
+      background: rgba(22, 14, 42, 0.78);
+      border: 1px solid rgba(168, 132, 255, 0.25);
+      border-radius: 18px;
+      padding: 1rem 0.8rem;
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 1rem;
+    }
+    .sidebar-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #9d8bbd;
+      margin-bottom: 0.7rem;
+      padding-left: 0.5rem;
+    }
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+    .nav-list a {
+      display: flex;
       align-items: center;
       gap: 0.55rem;
-      background: rgba(25, 15, 45, 0.75);
-      border: 1px solid rgba(180, 130, 255, 0.35);
-      padding: 0.55rem 1.1rem;
-      border-radius: 999px;
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.82rem;
-      letter-spacing: 0.03em;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 4px 18px rgba(0,0,0,0.35);
-    }
-    .bonus-btn .star {
-      width: 26px; height: 26px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #a855f7, #6b21a8);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.85rem;
-    }
-    .socials { display: flex; gap: 0.5rem; }
-    .social-circle {
-      width: 38px; height: 38px;
-      border-radius: 50%;
-      background: rgba(25, 15, 45, 0.75);
-      border: 1px solid rgba(180,130,255,0.3);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.9rem;
-      color: #d8b4fe;
+      padding: 0.55rem 0.65rem;
+      border-radius: 12px;
       text-decoration: none;
+      color: #d3c5ee;
+      font-size: 0.86rem;
+      font-weight: 600;
       transition: 0.2s;
     }
-    .social-circle:hover { border-color: #c084fc; box-shadow: 0 0 14px rgba(168,85,247,0.5); }
-
-    /* Заголовок */
-    .hero-title {
-      text-align: center;
-      font-size: clamp(2rem, 6vw, 3.2rem);
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .nav-list a:hover, .nav-list a.active {
+      background: rgba(168, 85, 247, 0.25);
       color: #fff;
-      text-shadow: 0 0 28px rgba(168, 85, 247, 0.65), 0 4px 12px rgba(0,0,0,0.6);
-      margin-bottom: 0.35rem;
+      box-shadow: inset 0 0 0 1px rgba(192, 132, 252, 0.4);
     }
-    .hero-sub {
-      text-align: center;
-      color: #c4b5e8;
-      font-size: 0.95rem;
-      margin-bottom: 2.2rem;
-      letter-spacing: 0.02em;
+    .nav-num {
+      width: 22px; height: 22px;
+      border-radius: 7px;
+      background: rgba(124, 58, 237, 0.4);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #e9d5ff;
     }
 
-    /* Главная кнопка / плашка */
+    /* Центральный контент */
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 0.8rem 0.5rem 0.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fff;
+      text-shadow: 0 0 24px rgba(168, 85, 247, 0.6);
+    }
+    .hero p {
+      color: #c4b5e8;
+      font-size: 0.88rem;
+      margin-top: 0.25rem;
+    }
+
     .main-banner {
       background: linear-gradient(90deg, #7c3aed 0%, #c084fc 50%, #a855f7 100%);
-      border-radius: 18px;
-      padding: 1rem 1.4rem;
+      border-radius: 14px;
+      padding: 0.75rem 1.2rem;
       text-align: center;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 0.9rem;
       letter-spacing: 0.05em;
       color: #fff;
-      box-shadow: 0 8px 30px rgba(139, 92, 246, 0.55);
-      margin-bottom: 1.8rem;
+      box-shadow: 0 6px 24px rgba(139, 92, 246, 0.45);
       text-transform: uppercase;
     }
 
-    /* Карточки шагов */
-    .steps { display: flex; flex-direction: column; gap: 1rem; }
     .step-card {
       background: rgba(22, 14, 42, 0.78);
       border: 1px solid rgba(168, 132, 255, 0.22);
-      border-radius: 18px;
-      padding: 1.15rem 1.3rem;
+      border-radius: 16px;
+      padding: 1rem 1.15rem;
       backdrop-filter: blur(14px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      scroll-margin-top: 1rem;
     }
-    .step-card:hover { border-color: rgba(192, 132, 252, 0.55); transform: translateY(-1px); }
-
     .step-head {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      margin-bottom: 0.6rem;
+      display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.5rem;
     }
     .step-num {
-      width: 32px; height: 32px;
-      border-radius: 10px;
+      width: 28px; height: 28px;
+      border-radius: 9px;
       background: linear-gradient(135deg, #9333ea, #d8b4fe);
       color: #1a0b2e;
       font-weight: 900;
-      font-size: 0.95rem;
+      font-size: 0.85rem;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 14px rgba(168,85,247,0.6);
       flex-shrink: 0;
     }
     .step-card h2 {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: #f3e8ff;
     }
     .step-card p {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: #d3c5ee;
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.45rem;
     }
     .hl { color: #e879f9; font-weight: 700; }
 
     .shot {
-      margin-top: 0.6rem;
-      border-radius: 14px;
+      margin-top: 0.55rem;
+      border-radius: 12px;
       overflow: hidden;
       border: 1px solid rgba(180, 140, 255, 0.35);
       background: #0d071c;
       cursor: zoom-in;
-      transition: 0.2s;
     }
-    .shot:hover { border-color: #d8b4fe; box-shadow: 0 0 20px rgba(168,85,247,0.35); }
     .shot img { display: block; width: 100%; height: auto; }
 
-    .pill-row {
-      display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem;
-    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
     .pill {
-      font-size: 0.76rem;
-      padding: 0.28rem 0.7rem;
+      font-size: 0.72rem;
+      padding: 0.22rem 0.6rem;
       border-radius: 999px;
       background: rgba(124, 58, 237, 0.25);
       border: 1px solid rgba(192, 132, 252, 0.45);
@@ -164,50 +203,47 @@
       font-weight: 600;
     }
 
-    /* Нижняя плавающая панель как на скрине */
-    .bottom-dock {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(920px, calc(100% - 24px));
-      background: rgba(20, 12, 38, 0.82);
-      border: 1px solid rgba(168, 132, 255, 0.28);
-      border-radius: 22px;
-      padding: 0.65rem 0.8rem;
-      display: flex;
-      justify-content: space-around;
-      gap: 0.3rem;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 10px 36px rgba(0,0,0,0.65), 0 0 24px rgba(139, 92, 246, 0.18);
-      z-index: 100;
-      overflow-x: auto;
-    }
-    .dock-item {
+    /* Правая колонка-шпаргалка (блок 2) */
+    .sidebar-right {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 0.25rem;
-      color: #cbbbe6;
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-decoration: none;
-      padding: 0.35rem 0.5rem;
-      border-radius: 12px;
-      min-width: 68px;
-      transition: 0.2s;
+      gap: 1rem;
+      position: sticky;
+      top: 1rem;
     }
-    .dock-item:hover { color: #fff; background: rgba(168,85,247,0.2); }
-    .dock-icon {
-      width: 40px; height: 40px;
-      border-radius: 12px;
-      background: rgba(45, 26, 80, 0.85);
-      border: 1px solid rgba(168, 132, 255, 0.3);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem;
+    .side-card {
+      background: rgba(22, 14, 42, 0.78);
+      border: 1px solid rgba(168, 132, 255, 0.25);
+      border-radius: 18px;
+      padding: 1rem;
+      backdrop-filter: blur(14px);
+    }
+    .side-card h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #d8b4fe;
+      margin-bottom: 0.6rem;
+    }
+    .side-card ul {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 0.45rem;
+      font-size: 0.82rem;
+      color: #cbbbe6;
+    }
+    .side-card li::before {
+      content: "•";
+      color: #c084fc;
+      margin-right: 0.45rem;
+    }
+    .side-note {
+      font-size: 0.78rem;
+      color: #9d8bbd;
+      line-height: 1.45;
+      margin-top: 0.4rem;
     }
 
-    /* Модалка */
+    /* Модальное окно для просмотра картинок */
     .modal {
       position: fixed; inset: 0;
       background: rgba(5, 3, 14, 0.92);
@@ -220,72 +256,71 @@
     }
     .modal.open { display: flex; }
     .modal img {
-      max-width: 96%;
-      max-height: 92vh;
+      max-width: 96%; max-height: 92vh;
       border-radius: 14px;
       border: 2px solid #a855f7;
       box-shadow: 0 0 45px rgba(168, 85, 247, 0.5);
     }
+
+    /* Адаптив под узкие экраны */
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar-left, .sidebar-right { position: static; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="layout">
 
-    <!-- Верхняя панель -->
+    <!-- Шапка -->
     <div class="top-bar">
-      <div class="bonus-btn"><span class="star">★</span> ГАЙД ПО СЕРВЕРУ</div>
-      <div class="socials">
-        <a class="social-circle" href="#" title="Discord">🎮</a>
-        <a class="social-circle" href="#" title="Telegram">✈</a>
-        <a class="social-circle" href="#" title="YouTube">▶</a>
-        <a class="social-circle" href="#" title="VK">VK</a>
-      </div>
+      <div class="brand"><span>⚡</span> CUBIX HYPERCUBE</div>
+      <div class="top-tag">Minecraft 1.7.10 • Гайд</div>
     </div>
 
-    <!-- Заголовок -->
-    <h1 class="hero-title">Автоматизация гиперкуба</h1>
-    <p class="hero-sub">Cubix Hypercube • на примере Конденсатора Бездны • 1.7.10</p>
+    <!-- Блок 1: Левое меню -->
+    <aside class="sidebar-left">
+      <div class="sidebar-title">Шаги гайда</div>
+      <ul class="nav-list">
+        <li><a href="#step1"><span class="nav-num">1</span> Ресурсы и шаблон</a></li>
+        <li><a href="#step2"><span class="nav-num">2</span> Запись в гиперкуб</a></li>
+        <li><a href="#step3"><span class="nav-num">3</span> Контроллер</a></li>
+        <li><a href="#step4"><span class="nav-num">4</span> Расположение</a></li>
+        <li><a href="#step5"><span class="nav-num">5</span> Проверка рецепта</a></li>
+        <li><a href="#step6"><span class="nav-num">6</span> Готовая система</a></li>
+      </ul>
+    </aside>
 
-    <div class="main-banner">⚡ Пошаговый гайд: от ресурсов до запуска</div>
-
-    <div class="steps">
-
-      <!-- Шаг 1 -->
-      <div class="step-card">
-        <div class="step-head">
-          <div class="step-num">1</div>
-          <h2>Ресурсы и шаблон</h2>
-        </div>
-        <p>Собираем все ресурсы для крафта. В <span class="hl">жидкостном терминале шаблонов</span> выставляем ингредиенты вручную и сохраняем шаблон обработки.</p>
-        <div class="shot" onclick="openModal(this)"><img src="images/3.jpg" alt="Терминал шаблонов"></div>
+    <!-- Центральная часть -->
+    <main class="main-content">
+      <div class="hero">
+        <h1>Автоматизация гиперкуба</h1>
+        <p>На примере Конденсатора Бездны</p>
       </div>
 
-      <!-- Шаг 2 -->
-      <div class="step-card">
-        <div class="step-head">
-          <div class="step-num">2</div>
-          <h2>Запись рецепта в гиперкуб</h2>
-        </div>
+      <div class="main-banner">⚡ Пошаговый гайд: от ресурсов до запуска</div>
+
+      <!-- Шаги -->
+      <section class="step-card" id="step1">
+        <div class="step-head"><div class="step-num">1</div><h2>Ресурсы и шаблон</h2></div>
+        <p>Собираем все ресурсы. В <span class="hl">жидкостном терминале шаблонов</span> выставляем ингредиенты вручную и сохраняем шаблон обработки.</p>
+        <div class="shot" onclick="openModal(this)"><img src="images/3.jpg" alt="Терминал шаблонов"></div>
+      </section>
+
+      <section class="step-card" id="step2">
+        <div class="step-head"><div class="step-num">2</div><h2>Запись рецепта в гиперкуб</h2></div>
         <p>Открываем интерфейс гиперкуба и нажимаем <span class="hl">стрелочку в рецепте</span>, чтобы выложить крафт.</p>
         <div class="shot" onclick="openModal(this)"><img src="images/4.jpg" alt="Интерфейс гиперкуба"></div>
-      </div>
+      </section>
 
-      <!-- Шаг 3 -->
-      <div class="step-card">
-        <div class="step-head">
-          <div class="step-num">3</div>
-          <h2>Контроллер автоматизации</h2>
-        </div>
+      <section class="step-card" id="step3">
+        <div class="step-head"><div class="step-num">3</div><h2>Контроллер автоматизации</h2></div>
         <p>Нажимаем <span class="hl">1 — «Запомнить»</span>, затем <span class="hl">2 — запуск / «Стоп»</span>. При необходимости забираем ресурсы из гиперкуба.</p>
         <div class="shot" onclick="openModal(this)"><img src="images/5.jpg" alt="Станция автоматизации"></div>
-      </div>
+      </section>
 
-      <!-- Шаг 4 -->
-      <div class="step-card">
-        <div class="step-head">
-          <div class="step-num">4</div>
-          <h2>Расположение интерфейсов</h2>
-        </div>
+      <section class="step-card" id="step4">
+        <div class="step-head"><div class="step-num">4</div><h2>Расположение интерфейсов</h2></div>
         <p>Шаблон — в <span class="hl">верхний интерфейс</span>. Выход — <span class="hl">по центру снизу гиперкуба</span>, дополнительный выход — <span class="hl">под модулем автоматизации</span>.</p>
         <div class="pill-row">
           <span class="pill">Шаблон → сверху</span>
@@ -293,45 +328,46 @@
           <span class="pill">Доп. выход → под автоматизацией</span>
         </div>
         <div class="shot" onclick="openModal(this)"><img src="images/1.jpg" alt="Схема постройки"></div>
-      </div>
+      </section>
 
-      <!-- Шаг 5 -->
-      <div class="step-card">
-        <div class="step-head">
-          <div class="step-num">5</div>
-          <h2>Проверка рецепта</h2>
-        </div>
+      <section class="step-card" id="step5">
+        <div class="step-head"><div class="step-num">5</div><h2>Проверка рецепта</h2></div>
         <p>Проверяем, что все компоненты на месте. На примере — <span class="hl">Конденсатор Бездны</span> (5.0 с). Если пишет «Отсутствует следующее» — вернись к шагу 1.</p>
         <div class="shot" onclick="openModal(this)"><img src="images/6.jpg" alt="Рецепт Конденсатора Бездны"></div>
-      </div>
+      </section>
 
-      <!-- Шаг 6 -->
-      <div class="step-card">
-        <div class="step-head">
-          <div class="step-num">6</div>
-          <h2>Готовая система</h2>
-        </div>
-        <p>Финальная связка: гиперкуб, кабели, контроллер и выходы. Если автоматизация не стартует — проверь питание и наличие ингредиентов.</p>
+      <section class="step-card" id="step6">
+        <div class="step-head"><div class="step-num">6</div><h2>Готовая система</h2></div>
+        <p>Финальная связка: гиперкуб, кабели, контроллер и выходы. Если автоматизация не стартует — проверь питание и ингредиенты.</p>
         <div class="shot" onclick="openModal(this)"><img src="images/2.jpg" alt="Готовая система"></div>
+      </section>
+    </main>
+
+    <!-- Блок 2: Правая колонка -->
+    <aside class="sidebar-right">
+      <div class="side-card">
+        <h3>Шпаргалка</h3>
+        <ul>
+          <li>Шаблон — в верхний слот</li>
+          <li>Выход — центр снизу</li>
+          <li>Доп. выход — под автоматизацией</li>
+          <li>«Запомнить» → «Запуск»</li>
+        </ul>
       </div>
+      <div class="side-card">
+        <h3>Если не работает</h3>
+        <ul>
+          <li>Проверь питание</li>
+          <li>Проверь ингредиенты</li>
+          <li>Перезапиши шаблон</li>
+        </ul>
+        <div class="side-note">Клик по любому скрину открывает его в полном размере. Закрыть — клик или Esc.</div>
+      </div>
+    </aside>
 
-    </div>
   </div>
 
-  <!-- Нижняя панель -->
-  <div class="bottom-dock">
-    <a class="dock-item" href="#"><div class="dock-icon">🛒</div>Магазин</a>
-    <a class="dock-item" href="#"><div class="dock-icon">📦</div>Наборы</a>
-    <a class="dock-item" href="#"><div class="dock-icon">🎁</div>Кейсы</a>
-    <a class="dock-item" href="#"><div class="dock-icon">🖌</div>Кастомизации</a>
-    <a class="dock-item" href="#"><div class="dock-icon">🌀</div>Варпы</a>
-    <a class="dock-item" href="#"><div class="dock-icon">👑</div>Батлпас</a>
-    <a class="dock-item" href="#"><div class="dock-icon">🏅</div>Награды</a>
-    <a class="dock-item" href="#"><div class="dock-icon">🔨</div>Аукционы</a>
-    <a class="dock-item" href="#"><div class="dock-icon">₿</div>Крипто</a>
-  </div>
-
-  <!-- Модалка -->
+  <!-- Модальное окно -->
   <div class="modal" id="modal" onclick="closeModal()">
     <img id="modal-img" src="" alt="">
   </div>
